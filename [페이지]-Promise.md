@@ -62,6 +62,7 @@
 
 * 🌲
   * `window.scrollTop` 은 스크롤 위치 설정
+  * `+ windowHeight`를 해주는 이유는 `useState`값으로 스크롤 위치를 변경해주고 있어서 변경 전 state를 사용할 수 있기 때문에 넣어주었음
 
 ## 가제 2
 
