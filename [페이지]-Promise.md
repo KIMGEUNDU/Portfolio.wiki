@@ -21,6 +21,11 @@
    // WheelEvent 기본 동작 막기
     e.preventDefault();
 
+    // 가장 위에 존재할 시 return
+    if (window.scrollY === 0) {
+      return;
+    }
+
     // 🌱 스크롤 방향과 크기 확인
     const delta = e.deltaY;
 
@@ -32,12 +37,7 @@
       setScrollPosition(scrollPosition + windowHeight);
     } else {
       // 스크롤을 위로 했을 경우 창의 높이 - 스크롤 위치
-      // 가장 위에 존재할 시 return
-      if (window.screenTop === 0) {
-        return;
-      } else {
         setScrollPosition(windowHeight - scrollPosition);
-      }
     }
 
     // 🌲 스크롤 위치 설정
