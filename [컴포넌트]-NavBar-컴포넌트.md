@@ -5,9 +5,9 @@
 
 ## 현재 위치 감지하기
 ### 🦆 I WANT: 현재 페이지 배경화면과 대비되게 `currentNavItem`의 배경색이 변경됐으면 좋겠음
-[🔗 참고자료1](https://mine-it-record.tistory.com/399)
-[🔗 참고자료2](https://developer.mozilla.org/ko/docs/Web/API/IntersectionObserver/IntersectionObserver)
-[🔗 참고자료3](https://heropy.blog/2019/10/27/intersection-observer/)
+[🔗 참고자료1](https://mine-it-record.tistory.com/399)  
+[🔗 참고자료2](https://developer.mozilla.org/ko/docs/Web/API/IntersectionObserver/IntersectionObserver)  
+[🔗 참고자료3](https://heropy.blog/2019/10/27/intersection-observer/)  
 
 ### 결과물
 
