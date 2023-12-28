@@ -2,7 +2,6 @@
 
 - [Window 스크롤이벤트](#Window-스크롤이벤트)  
 - [가로 무한 텍스트 애니메이션](#가로-무한-텍스트-애니메이션)  
-- [가제 3](#가제-3)  
 
 ## Window 스크롤이벤트
 ### 🦆 I WANT: 스크롤 한번에 한 페이지 씩 이동하게 하고싶음
@@ -134,5 +133,3 @@ const InfinityTextTrack = styled.p<{ $state: boolean }>`
 * 🪴
   * ControlButton 에 따라서 `animation-play-state`를 변경해주어 웹접근성을 높임
 
-
-## 가제 3
