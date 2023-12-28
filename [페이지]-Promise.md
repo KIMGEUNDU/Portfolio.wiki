@@ -1,12 +1,17 @@
 ## 📚 목차
 
 - [Window 스크롤이벤트](#Window-스크롤이벤트)  
-- [가제 2](#가제-2)  
+- [가로 무한 텍스트 애니메이션](#가로-무한-텍스트-애니메이션)  
 - [가제 3](#가제-3)  
 
 ## Window 스크롤이벤트
 ### 🦆 I WANT: 스크롤 한번에 한 페이지 씩 이동하게 하고싶음
 [🔗 참고자료](https://chpofo.tistory.com/44)
+
+### 결과물
+<img src="https://github.com/KIMGEUNDU/Portfolio/assets/126174401/f9b81a23-acf4-4d5b-a64d-79c34a8e63f5" width=800/>  
+<br/>
+<br/>
 
 ```
   // 스크롤이 이동해야 하는 위치 state
@@ -64,6 +69,71 @@
   * `window.scrollTop` 은 스크롤 위치 설정
   * `+ windowHeight`를 해주는 이유는 `useState`값으로 스크롤 위치를 변경해주고 있어서 변경 전 state를 사용할 수 있기 때문에 넣어주었음
 
-## 가제 2
+## 가로 무한 텍스트 애니메이션
+### 🦆 I WANT: 가로로 흐르는 텍스트 애니메이션 만들고싶음
+[🔗 참고자료](https://dbreblog.com/53)
+
+### 결과물
+<img src="https://github.com/KIMGEUNDU/Portfolio/assets/126174401/3efcc721-e9db-4907-8b2b-619586ab9477" width=800/>  
+<br/>
+<br/>
+
+```
+  const [animationState, setAnimationState] = useState(false);
+
+        <ControlButtonWrapper>
+          <ControlButton
+            img={IoMdPause}
+            label="일시정지"
+            onClick={() => setAnimationState(true)}
+          />
+          <ControlButton
+            img={FaPlay}
+            label="재생"
+            onClick={() => setAnimationState(false)}
+          />
+        </ControlButtonWrapper>
+        <InfinityTextWrapper>
+          <InfinityTextTrack $state={animationState}>
+            {infinityText.repeat(10)}
+          </InfinityTextTrack>
+        </InfinityTextWrapper>
+
+const InfinityTextAnimation = keyframes`
+  0% {transform: translateX(0)}
+  100% {transform: translateX(-50%)}
+`;
+
+const InfinityTextWrapper = styled.div`
+  🫘 position: relative;
+  padding: 130px 0;
+  font-size: 200px;
+  font-weight: 900;
+`;
+
+const InfinityTextTrack = styled.p<{ $state: boolean }>`
+  🫘 position: absolute;
+  top: 0%;
+  white-space: nowrap;
+  🌱 will-change: transform;
+  border-top: 10px solid;
+  border-bottom: 10px solid;
+  padding: 40px 0;
+  animation: ${InfinityTextAnimation} 60s linear infinite;
+  🪴 animation-play-state: ${(props) => (props.$state ? 'paused' : 'running')};
+`;
+
+```
+
+* 🫘
+  * div 안에 p 태그를 `absolute`로 띄운 후 애니메이션 적용해야함
+
+* 🌱
+  * `will-change`는 해당 요소가 변경될 것임을 브라우저에게 미리 알려주는 역할
+  * 브라우저는 변경이 발생할 때 레이아웃 계산, 페인팅 등의 작업을 미리 준비하여 성능을 향상, 남용하는 것은 오히려 성능을 악화시킨다  
+
+* 🪴
+  * ControlButton 에 따라서 `animation-play-state`를 변경해주어 웹접근성을 높임
+
 
 ## 가제 3
